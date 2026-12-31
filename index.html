@@ -134,23 +134,42 @@ function show(id){
  document.getElementById(id).classList.add("show");
 }
 
+
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- msg("loginMsg","در حال ورود...",true);
 
- const {data,error}=await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error){
-  msg("loginMsg","خطا در ورود: "+error.message);
+ if(!email || !password){
+  msg("loginMsg","لطفاً ایمیل و رمز عبور را وارد کنید.");
   return;
  }
 
- currentUser=data.user;
- await startApp();
+ const button=document.querySelector("#login button");
+ button.disabled=true;
+ button.textContent="لطفاً صبر کنید...";
+ msg("loginMsg","در حال ورود...",true);
+
+ try{
+  const result=await Promise.race([
+   db.auth.signInWithPassword({email,password}),
+   new Promise((_,reject)=>
+    setTimeout(()=>reject(new Error("زمان اتصال تمام شد. صفحه را تازه کنید و دوباره تلاش کنید.")),15000)
+   )
+  ]);
+
+  if(result.error) throw result.error;
+
+  currentUser=result.data.user;
+  await startApp();
+
+ }catch(error){
+  msg("loginMsg","خطا: "+(error.message||"مشکل در اتصال"));
+ }finally{
+  button.disabled=false;
+  button.textContent="ورود";
+ }
 }
+
 
 async function logout(){
  await db.auth.signOut();
@@ -198,7 +217,7 @@ async function loadData(){
 
  await loadClasses();
  await loadStudents();
- await loadCategories();
+ await loadCategories();ح
 }
 
 async function loadClasses(){
