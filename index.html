@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بانک امتیازات فرهیختگان</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#20304a;font-family:Tahoma,Arial,sans-serif}
+header{background:#123c70;color:white;padding:25px 18px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 10px}
+header p{margin:0;color:#d8e7ff}
+main{padding:16px;max-width:850px;margin:auto}
+h3{margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:17px;border-radius:15px;box-shadow:0 2px 9px #0000000c}
+.number{font-size:25px;color:#16764a;font-weight:bold;margin-top:8px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+button{border:0;border-radius:10px;padding:13px;background:#176cba;color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button.active{background:#123c70}
+.section{display:none;background:white;padding:18px;border-radius:15px;margin-top:12px}
+.section.show{display:block}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:9px;font-size:15px}
+label{font-size:14px}
+.item{padding:13px;border-bottom:1px solid #eee}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>🎓 بانک امتیازات فرهیختگان</h2>
+<p>لیسه خصوصی فرهیختگان</p>
+<p>تجلیگاه استعدادهای نهان</p>
+</header>
+<main>
+<h3>داشبورد مدیریت</h3>
+<div class="stats">
+<div class="card">👨‍🎓 شاگردان<div class="number">۱</div></div>
+<div class="card">🏫 صنف‌ها<div class="number">۱۲</div></div>
+<div class="card">👩‍🏫 معلمان<div class="number">۳</div></div>
+<div class="card">⭐ امتیازات ثبت‌شده<div class="number">۰</div></div>
+</div>
+
+<nav>
+<button class="active" onclick="show('home',this)">خانه</button>
+<button onclick="show('students',this)">شاگردان</button>
+<button onclick="show('points',this)">ثبت امتیاز</button>
+<button onclick="show('reports',this)">گزارش‌ها</button>
+</nav>
+
+<div id="home" class="section show">
+<h3>به بانک امتیازات خوش آمدید</h3>
+<p>سامانه مدیریت نظم، فعالیت و پیشرفت شاگردان.</p>
+<p>از منوی بالا بخش مورد نظر را انتخاب کنید.</p>
+</div>
+
+<div id="students" class="section">
+<h3>مدیریت شاگردان</h3>
+<label>نام شاگرد</label>
+<input placeholder="نام و تخلص شاگرد">
+<label>نام پدر</label>
+<input placeholder="نام پدر">
+<label>صنف</label>
+<select>
+<option>صنف اول</option><option>صنف دوم</option>
+<option>صنف سوم</option><option>صنف چهارم</option>
+<option>صنف پنجم</option><option>صنف ششم</option>
+<option>صنف هفتم</option><option>صنف هشتم</option>
+<option>صنف نهم</option><option>صنف دهم</option>
+<option>صنف یازدهم</option><option>صنف دوازدهم</option>
+</select>
+<button onclick="alert('در نسخه بعدی ثبت شاگرد به دیتابیس وصل می‌شود.')">ثبت شاگرد</button>
+</div>
+
+<div id="points" class="section">
+<h3>ثبت امتیاز شاگرد</h3>
+<label>کد یا نام شاگرد</label>
+<input placeholder="کد شاگرد">
+<label>دسته امتیاز</label>
+<select id="category">
+<option>نظم و انضباط</option>
+<option>نظافت</option>
+<option>درس و پیشرفت تحصیلی</option>
+<option>آداب معاشرت</option>
+<option>حاضری و وقت‌شناسی</option>
+<option>فعالیت‌های مکتب</option>
+<option>اخلاق و همکاری</option>
+<option>استعداد و خلاقیت</option>
+</select>
+<label>مقدار امتیاز</label>
+<input type="number" placeholder="مثلاً ۵">
+<label>دلیل امتیاز</label>
+<input placeholder="توضیح فعالیت شاگرد">
+<button onclick="alert('ثبت واقعی امتیاز پس از اتصال امن به Supabase فعال می‌شود.')">ثبت امتیاز</button>
+</div>
+
+<div id="reports" class="section">
+<h3>گزارش‌ها و کارنامه</h3>
+<div class="item">📊 گزارش امتیازات شاگردان</div>
+<div class="item">🏆 رتبه‌بندی شاگردان</div>
+<div class="item">📚 گزارش صنف‌ها</div>
+<p>گزارش‌های واقعی پس از اتصال دیتابیس نمایش داده می‌شوند.</p>
+</div>
+</main>
+<footer>Farhigan Student Points Bank · نسخه اولیه</footer>
+<script>
+function show(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+</script>
+</body>
+</html>
