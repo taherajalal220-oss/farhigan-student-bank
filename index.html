@@ -1,116 +1,343 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بانک امتیازات فرهیختگان</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#20304a;font-family:Tahoma,Arial,sans-serif}
-header{background:#123c70;color:white;padding:25px 18px;border-radius:0 0 22px 22px}
-header h2{margin:0 0 10px}
-header p{margin:0;color:#d8e7ff}
-main{padding:16px;max-width:850px;margin:auto}
-h3{margin-top:24px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;padding:17px;border-radius:15px;box-shadow:0 2px 9px #0000000c}
+body{margin:0;background:#f2f5fa;color:#20304a;font-family:Tahoma,Arial}
+header{background:#123c70;color:white;padding:22px;border-radius:0 0 20px 20px}
+main{padding:15px;max-width:850px;margin:auto}
+.card,.section{background:white;padding:17px;border-radius:14px;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .number{font-size:25px;color:#16764a;font-weight:bold;margin-top:8px}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
-button{border:0;border-radius:10px;padding:13px;background:#176cba;color:white;font-size:14px;font-weight:bold;cursor:pointer}
-button.active{background:#123c70}
-.section{display:none;background:white;padding:18px;border-radius:15px;margin-top:12px}
-.section.show{display:block}
-input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:9px;font-size:15px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
+button{border:0;border-radius:9px;padding:13px;background:#176cba;color:white;font-weight:bold;margin:4px;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:8px;font-size:15px}
 label{font-size:14px}
-.item{padding:13px;border-bottom:1px solid #eee}
-footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+.section{display:none}
+.section.show{display:block}
+.item{padding:12px;border-bottom:1px solid #eee}
+#login{max-width:450px;margin:35px auto}
+.error{color:#c62828}
+.success{color:#16764a}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
 <h2>🎓 بانک امتیازات فرهیختگان</h2>
 <p>لیسه خصوصی فرهیختگان</p>
 <p>تجلیگاه استعدادهای نهان</p>
 </header>
+
 <main>
+
+<div id="login" class="card">
+<h3>ورود به سامانه</h3>
+<label>ایمیل کاربری</label>
+<input id="email" type="email" placeholder="ایمیل">
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود</button>
+<p id="loginMsg"></p>
+</div>
+
+<div id="app" style="display:none">
+
+<div class="card">
+سلام، <strong id="userName">کاربر</strong>
+<button onclick="logout()">خروج از حساب</button>
+</div>
+
 <h3>داشبورد مدیریت</h3>
 <div class="stats">
-<div class="card">👨‍🎓 شاگردان<div class="number">۱</div></div>
-<div class="card">🏫 صنف‌ها<div class="number">۱۲</div></div>
-<div class="card">👩‍🏫 معلمان<div class="number">۳</div></div>
-<div class="card">⭐ امتیازات ثبت‌شده<div class="number">۰</div></div>
+<div class="card">👨‍🎓 شاگردان<div class="number" id="studentCount">۰</div></div>
+<div class="card">🏫 صنف‌ها<div class="number" id="classCount">۰</div></div>
+<div class="card">⭐ امتیازات<div class="number" id="pointCount">۰</div></div>
+<div class="card">👩‍🏫 کاربران<div class="number">—</div></div>
 </div>
 
 <nav>
-<button class="active" onclick="show('home',this)">خانه</button>
-<button onclick="show('students',this)">شاگردان</button>
-<button onclick="show('points',this)">ثبت امتیاز</button>
-<button onclick="show('reports',this)">گزارش‌ها</button>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('students')">شاگردان</button>
+<button onclick="show('points')">ثبت امتیاز</button>
+<button onclick="show('reports')">گزارش‌ها</button>
 </nav>
 
 <div id="home" class="section show">
-<h3>به بانک امتیازات خوش آمدید</h3>
+<h3>خوش آمدید</h3>
 <p>سامانه مدیریت نظم، فعالیت و پیشرفت شاگردان.</p>
-<p>از منوی بالا بخش مورد نظر را انتخاب کنید.</p>
+<p id="status">در حال دریافت اطلاعات...</p>
 </div>
 
 <div id="students" class="section">
-<h3>مدیریت شاگردان</h3>
-<label>نام شاگرد</label>
-<input placeholder="نام و تخلص شاگرد">
+<h3>ثبت شاگرد جدید</h3>
+<label>کد شاگرد</label>
+<input id="studentCode" placeholder="مثلاً FH-001">
+<label>نام و تخلص</label>
+<input id="studentName" placeholder="نام شاگرد">
 <label>نام پدر</label>
-<input placeholder="نام پدر">
+<input id="fatherName" placeholder="نام پدر">
 <label>صنف</label>
-<select>
-<option>صنف اول</option><option>صنف دوم</option>
-<option>صنف سوم</option><option>صنف چهارم</option>
-<option>صنف پنجم</option><option>صنف ششم</option>
-<option>صنف هفتم</option><option>صنف هشتم</option>
-<option>صنف نهم</option><option>صنف دهم</option>
-<option>صنف یازدهم</option><option>صنف دوازدهم</option>
-</select>
-<button onclick="alert('در نسخه بعدی ثبت شاگرد به دیتابیس وصل می‌شود.')">ثبت شاگرد</button>
+<select id="studentClass"></select>
+<button onclick="addStudent()">ثبت شاگرد</button>
+<p id="studentMsg"></p>
+<h3>فهرست شاگردان</h3>
+<div id="studentList"></div>
 </div>
 
 <div id="points" class="section">
 <h3>ثبت امتیاز شاگرد</h3>
-<label>کد یا نام شاگرد</label>
-<input placeholder="کد شاگرد">
+<label>شاگرد</label>
+<select id="pointStudent"></select>
 <label>دسته امتیاز</label>
-<select id="category">
-<option>نظم و انضباط</option>
-<option>نظافت</option>
-<option>درس و پیشرفت تحصیلی</option>
-<option>آداب معاشرت</option>
-<option>حاضری و وقت‌شناسی</option>
-<option>فعالیت‌های مکتب</option>
-<option>اخلاق و همکاری</option>
-<option>استعداد و خلاقیت</option>
-</select>
+<select id="category"></select>
 <label>مقدار امتیاز</label>
-<input type="number" placeholder="مثلاً ۵">
+<input id="pointsValue" type="number" placeholder="مثلاً ۵">
 <label>دلیل امتیاز</label>
-<input placeholder="توضیح فعالیت شاگرد">
-<button onclick="alert('ثبت واقعی امتیاز پس از اتصال امن به Supabase فعال می‌شود.')">ثبت امتیاز</button>
+<input id="reason" placeholder="توضیح فعالیت شاگرد">
+<button onclick="addPoint()">ثبت امتیاز</button>
+<p id="pointMsg"></p>
 </div>
 
 <div id="reports" class="section">
-<h3>گزارش‌ها و کارنامه</h3>
-<div class="item">📊 گزارش امتیازات شاگردان</div>
-<div class="item">🏆 رتبه‌بندی شاگردان</div>
-<div class="item">📚 گزارش صنف‌ها</div>
-<p>گزارش‌های واقعی پس از اتصال دیتابیس نمایش داده می‌شوند.</p>
+<h3>گزارش امتیازات</h3>
+<button onclick="loadReports()">به‌روزرسانی گزارش</button>
+<div id="reportList"></div>
+</div>
+
 </div>
 </main>
-<footer>Farhigan Student Points Bank · نسخه اولیه</footer>
+
+<footer>Farhigan Student Points Bank</footer>
+
 <script>
-function show(id,btn){
-document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));
-document.getElementById(id).classList.add('show');
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
+const URL = "https://ifxwsmwihszvjpyuugay.supabase.co";
+const KEY = "sb_publishable_ynONoN2l0jtTVPbEFMKeyA_dH5CWxEy";
+
+const db = supabase.createClient(URL, KEY);
+
+let currentUser = null;
+
+function msg(id,text,ok=false){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.className=ok?"success":"error";
 }
+
+function show(id){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ msg("loginMsg","در حال ورود...",true);
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  msg("loginMsg","خطا در ورود: "+error.message);
+  return;
+ }
+
+ currentUser=data.user;
+ await startApp();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function startApp(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("app").style.display="block";
+
+ const {data:profile}=await db.from("profiles")
+ .select("full_name,role")
+ .eq("user_id",currentUser.id)
+ .maybeSingle();
+
+ if(!profile){
+  alert("پروفایل کاربری پیدا نشد.");
+  await logout();
+  return;
+ }
+
+ document.getElementById("userName").textContent=profile.full_name;
+
+ if(!["admin","teacher"].includes(profile.role)){
+  alert("شما اجازه ورود به این بخش را ندارید.");
+  await logout();
+  return;
+ }
+
+ await loadData();
+}
+
+async function loadData(){
+ const [s,c,p]=await Promise.all([
+  db.from("students").select("id",{count:"exact",head:true}).eq("active",true),
+  db.from("classes").select("id",{count:"exact",head:true}),
+  db.from("point_entries").select("id",{count:"exact",head:true}).is("voided_at",null)
+ ]);
+
+ document.getElementById("studentCount").textContent=s.count??0;
+ document.getElementById("classCount").textContent=c.count??0;
+ document.getElementById("pointCount").textContent=p.count??0;
+
+ document.getElementById("status").textContent="اطلاعات دیتابیس دریافت شد.";
+
+ await loadClasses();
+ await loadStudents();
+ await loadCategories();
+}
+
+async function loadClasses(){
+ const {data,error}=await db.from("classes")
+ .select("id,class_name").order("class_name");
+
+ if(error){msg("studentMsg",error.message);return;}
+
+ const select=document.getElementById("studentClass");
+ select.innerHTML='<option value="">انتخاب صنف</option>';
+
+ data.forEach(c=>{
+  select.innerHTML+=`<option value="${c.id}">${c.class_name}</option>`;
+ });
+}
+
+async function addStudent(){
+ const code=document.getElementById("studentCode").value.trim();
+ const name=document.getElementById("studentName").value.trim();
+ const father=document.getElementById("fatherName").value.trim();
+ const classId=document.getElementById("studentClass").value;
+
+ if(!code||!name||!father||!classId){
+  msg("studentMsg","لطفاً تمام معلومات را وارد کنید.");
+  return;
+ }
+
+ const {error}=await db.from("students").insert({
+  student_code:code,
+  full_name:name,
+  father_name:father,
+  class_id:classId,
+  active:true
+ });
+
+ if(error){msg("studentMsg","خطا: "+error.message);return;}
+
+ msg("studentMsg","شاگرد با موفقیت ثبت شد.",true);
+
+ document.getElementById("studentCode").value="";
+ document.getElementById("studentName").value="";
+ document.getElementById("fatherName").value="";
+
+ await loadData();
+}
+
+async function loadStudents(){
+ const {data,error}=await db.from("students")
+ .select("id,student_code,full_name,father_name,classes(class_name)")
+ .eq("active",true).order("full_name");
+
+ if(error)return;
+
+ const select=document.getElementById("pointStudent");
+ const list=document.getElementById("studentList");
+
+ select.innerHTML='<option value="">انتخاب شاگرد</option>';
+ list.innerHTML="";
+
+ data.forEach(s=>{
+  select.innerHTML+=`<option value="${s.id}">${s.full_name} - ${s.student_code}</option>`;
+  list.innerHTML+=`<div class="item">${s.full_name} | ${s.student_code} | ${s.classes?.class_name||""}</div>`;
+ });
+}
+
+async function loadCategories(){
+ const {data,error}=await db.from("point_categories")
+ .select("id,category_name").order("id");
+
+ if(error){msg("pointMsg",error.message);return;}
+
+ const select=document.getElementById("category");
+ select.innerHTML='<option value="">انتخاب دسته</option>';
+
+ data.forEach(c=>{
+  select.innerHTML+=`<option value="${c.id}">${c.category_name}</option>`;
+ });
+}
+
+async function addPoint(){
+ const student=document.getElementById("pointStudent").value;
+ const category=document.getElementById("category").value;
+ const points=Number(document.getElementById("pointsValue").value);
+ const reason=document.getElementById("reason").value.trim();
+
+ if(!student||!category||!Number.isInteger(points)||points<=0||!reason){
+  msg("pointMsg","تمام معلومات را درست وارد کنید.");
+  return;
+ }
+
+ const {error}=await db.from("point_entries").insert({
+  student_id:student,
+  category_id:Number(category),
+  points:points,
+  reason:reason,
+  teacher_id:currentUser.id
+ });
+
+ if(error){msg("pointMsg","خطا: "+error.message);return;}
+
+ msg("pointMsg","امتیاز با موفقیت ثبت شد.",true);
+ document.getElementById("pointsValue").value="";
+ document.getElementById("reason").value="";
+
+ await loadData();
+}
+
+async function loadReports(){
+ const box=document.getElementById("reportList");
+ box.textContent="در حال دریافت گزارش...";
+
+ const {data,error}=await db.from("point_entries")
+ .select("points,reason,created_at,students(full_name,student_code),point_categories(category_name)")
+ .is("voided_at",null)
+ .order("created_at",{ascending:false})
+ .limit(100);
+
+ if(error){box.textContent="خطا: "+error.message;return;}
+
+ box.innerHTML="";
+
+ data.forEach(p=>{
+  box.innerHTML+=`<div class="item">
+  <strong>${p.students?.full_name||"شاگرد"}</strong><br>
+  دسته: ${p.point_categories?.category_name||""}<br>
+  امتیاز: ${p.points}<br>
+  دلیل: ${p.reason}
+  </div>`;
+ });
+
+ if(!data.length)box.textContent="هنوز امتیازی ثبت نشده است.";
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session){
+  currentUser=data.session.user;
+  startApp();
+ }
+});
 </script>
 </body>
 </html>
