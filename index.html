@@ -69,8 +69,8 @@ async function login(){
   const email=$("email").value.trim(),password=$("password").value;
   if(!email||!password)throw new Error("ایمیل و رمز عبور را وارد کنید.");
   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-  currentUser=data.user;await loadProfile();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll();render();
- }catch(e){showMsg("ورود انجام نشد: "+failText(e),"error","loginMsg");}
+  currentUser=data.user;await loadProfile();await refreshAll();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");render();
+ }catch(e){$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");showMsg("ورود یا بارگذاری اطلاعات انجام نشد: "+failText(e),"error","loginMsg");}
  finally{setBusy(btn,false,"ورود");}
 }
 async function logout(){await db.auth.signOut();currentUser=null;profile=null;$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");}
@@ -188,8 +188,8 @@ function teachersHTML(){
 async function assignTeacher(){try{const teacher_id=$("tTeacher").value,class_id=$("tClass").value;if(!teacher_id||!class_id)throw new Error("معلم و صنف را انتخاب کنید.");const {error}=await db.from("teacher_classes").insert({teacher_id,class_id});if(error)throw error;await refreshAll();render();showMsg("صنف برای معلم تعیین شد.");}catch(e){showMsg("تعیین صنف انجام نشد: "+failText(e),"error")}}
 async function removeAssignment(id){if(!confirm("این تعیین صنف حذف شود؟"))return;try{const {error}=await db.from("teacher_classes").delete().eq("id",id);if(error)throw error;await refreshAll();render();showMsg("تعیین صنف حذف شد.");}catch(e){showMsg("حذف انجام نشد: "+failText(e),"error")}}
 (async function init(){
- try{const {data}=await db.auth.getSession();if(data.session){currentUser=data.session.user;await loadProfile();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll();render();}}
- catch(e){showMsg("خطا در آماده‌سازی سامانه: "+failText(e),"error","loginMsg")}
+ try{const {data}=await db.auth.getSession();if(data.session){currentUser=data.session.user;await loadProfile();await refreshAll();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");render();}}
+ catch(e){$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");showMsg("خطا در آماده‌سازی سامانه: "+failText(e),"error","loginMsg")}
 })();
 </script>
 </body>
