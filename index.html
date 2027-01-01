@@ -1,200 +1,196 @@
-| function_name     | function_definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| log_point_changes | CREATE OR REPLACE FUNCTION public.log_point_changes()<br> RETURNS trigger<br> LANGUAGE plpgsql<br> SECURITY DEFINER<br> SET search_path TO 'public'<br>AS $function$<br>                                                                                                                                                    begin<br>                                                                                                                                                      insert into public.point_change_log (<br>                                                                                                                                                          point_entry_id,<br>                                                                                                                                                              changed_by,<br>                                                                                                                                                                  old_points,<br>                                                                                                                                                                      new_points,<br>                                                                                                                                                                          change_reason<br>                                                                                                                                                                            )<br>                                                                                                                                                                              values (<br>                                                                                                                                                                                  old.id,<br>                                                                                                                                                                                      auth.uid(),<br>                                                                                                                                                                                          old.points,<br>                                                                                         <!doctype html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بانک امتیازات لیسه خصوصی فرهیختگان</title>
+<title>بانک امتیازات دانش‌آموزی فرهیختگان</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--blue:#164e83;--blue2:#2169a6;--bg:#f3f6fa;--line:#dce4ed;--ink:#172536;--muted:#64748b;--green:#16835d;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
-header{background:linear-gradient(120deg,#123b66,#2878b8);color:white;padding:18px 16px}
-header h1{margin:0;font-size:20px}header p{margin:3px 0 0;font-size:12px;opacity:.9}
-main{max-width:1100px;margin:18px auto;padding:0 12px}.panel,.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #16324d0a}
-h2{font-size:17px;margin:0 0 12px;color:var(--blue)}h3{font-size:15px;margin:0 0 9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-label{display:block;font-size:12px;color:#475569;margin-bottom:4px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px;background:#fff;color:var(--ink);min-height:40px}
-button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue2);color:#fff;cursor:pointer;margin:4px 2px}button.secondary{background:#e7eef6;color:#1d4568}button.danger{background:var(--red)}button.green{background:var(--green)}button:disabled{opacity:.55;cursor:not-allowed}
-.actions{margin-top:10px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#eef5fb;margin:10px 0;font-size:13px}.status.error{background:#fff0ef;color:#9b1c13}.status.ok{background:#eaf8f1;color:#126344}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#f5f8fb;color:#334155}
-.tablewrap{overflow:auto}nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}nav button{margin:0}
-.stat{font-size:24px;font-weight:bold;color:var(--blue)}.statbox{background:#f5f9fd;border-radius:10px;padding:12px}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:600px){header h1{font-size:17px}.panel{padding:12px}table{font-size:12px}button{padding:8px 10px}}
+:root{--navy:#102b50;--blue:#1769aa;--pale:#eef5fc;--green:#16845b;--red:#b42318;--ink:#1c2b3a;--muted:#657487;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#102b50,#1769aa);color:#fff;padding:20px 16px}
+header h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#dcecff;font-size:13px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin:0 0 15px;box-shadow:0 3px 12px #183b5b0a}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}h3{font-size:15px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin:7px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+button{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font:inherit;cursor:pointer;margin:5px 3px 3px 0}
+button.secondary{background:#e8eef5;color:#18344f}button.danger{background:var(--red)}button.green{background:var(--green)}button:disabled{opacity:.55;cursor:wait}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.notice{padding:10px 12px;border-radius:9px;margin:10px 0;background:#eef5fc;color:#164a78;white-space:pre-wrap}.notice.error{background:#fff0ee;color:#9b2118}.notice.ok{background:#eaf8f1;color:#11623f}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.stat{background:var(--pale);border-radius:10px;padding:12px}.stat strong{display:block;font-size:23px;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:650px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#f2f6fa;color:#29435c}
+.tablewrap{overflow:auto}.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.tabs button{background:#e6edf5;color:#1b3854}.tabs button.active{background:var(--navy);color:white}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){main{margin:12px auto}.card{padding:13px}header h1{font-size:18px}}
 </style>
 </head>
 <body>
-<header><h1>بانک امتیازات لیسه خصوصی فرهیختگان</h1><p>سامانه مدیریت امتیازات، نظم و پیشرفت شاگردان</p></header>
+<header><h1>بانک امتیازات دانش‌آموزی فرهیختگان</h1><p>سامانه ثبت، پیگیری و گزارش امتیازات شاگردان</p></header>
 <main>
-<section id="loginPanel" class="panel">
+<section id="loginCard" class="card">
 <h2>ورود به سامانه</h2>
-<p class="muted">با ایمیل و رمز حسابی که در سامانه ثبت شده وارد شوید.</p>
+<p class="small">با ایمیل و رمز عبوری که برای حساب کاربری‌تان در سامانه تعریف شده وارد شوید.</p>
 <div class="grid">
-<div><label for="email">ایمیل</label><input id="email" type="email" autocomplete="username"></div>
-<div><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password"></div>
+<div><label for="email">ایمیل</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب"></div>
+<div><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
 </div>
-<div class="actions"><button id="loginBtn">ورود</button></div>
-<div id="loginMsg" class="status hidden"></div>
+<button id="loginBtn" onclick="login()">ورود</button>
+<div id="loginMsg" class="notice hidden"></div>
 </section>
 
-<section id="appPanel" class="hidden">
-<div class="panel">
-<div class="grid">
-<div><strong id="welcome"></strong><div class="muted" id="roleText"></div></div>
-<div style="text-align:left"><button id="logoutBtn" class="secondary">خروج از حساب</button></div>
+<section id="app" class="hidden">
+<div class="card topline">
+<div><h2 id="welcome" style="margin:0">داشبورد</h2><div id="roleText" class="small"></div></div>
+<button class="secondary" onclick="logout()">خروج از حساب</button>
 </div>
+<div id="message" class="notice hidden"></div>
+<div class="card">
+<div class="tabs" id="tabs"></div>
+<div id="panel"></div>
 </div>
-<nav id="tabs"></nav>
-<div id="content"></div>
 </section>
 </main>
-<footer>از طرف اداره لیسه خصوصی فرهیختگان ـ معاونت تدریسی</footer>
-
 <script>
-(() => {
-'use strict';
-const SUPABASE_URL = 'https://ifxwsmwihszvjpyuugay.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ynONoN2l0jtTVPbEFMKeyA_dH5CWxEy';
+const SUPABASE_URL = "https://ifxwsmwihszvjpyuugay.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ynONoN2l0jtTVPbEFMKeyA_dH5CWxEy";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const $ = id => document.getElementById(id);
-let user=null, profile=null, classes=[], students=[], categories=[], entries=[], teachers=[];
-let activeTab='home';
-
-function msg(el,text,type=''){el.textContent=text;el.className='status '+type;el.classList.remove('hidden')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function isAdmin(){return profile?.role==='admin'}
-function canTeach(){return profile?.role==='teacher'||isAdmin()}
-function options(items,valueFn,labelFn,first='انتخاب کنید'){return `<option value="">${first}</option>`+items.map(x=>`<option value="${esc(valueFn(x))}">${esc(labelFn(x))}</option>`).join('')}
-async function run(p){const r=await Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('زمان پاسخ‌گویی تمام شد. اتصال را بررسی کنید.')),18000))]);if(r?.error)throw r.error;return r?.data}
-function showLogin(text,type='error'){msg($('loginMsg'),text,type)}
-function setBusy(b){$('loginBtn').disabled=b;$('loginBtn').textContent=b?'در حال ورود…':'ورود'}
-
+let currentUser=null, profile=null, classes=[], categories=[], students=[], entries=[], teachers=[], teacherClasses=[];
+let activeTab="home";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function showMsg(text,type="ok",where="message"){const el=$(where);el.textContent=text;el.className="notice "+(type==="error"?"error":type==="ok"?"ok":"");el.classList.remove("hidden");}
+function hideMsg(where="message"){$(where).classList.add("hidden")}
+function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy)btn.dataset.old=btn.textContent;btn.textContent=busy?"لطفاً صبر کنید…":(btn.dataset.old||label||"انجام شد");}
+function failText(e){return e?.message||e?.error_description||String(e||"خطای نامشخص");}
+async function login(){
+ const btn=$("loginBtn");hideMsg("loginMsg");setBusy(btn,true);
+ try{
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||!password)throw new Error("ایمیل و رمز عبور را وارد کنید.");
+  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+  currentUser=data.user;await loadProfile();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll();render();
+ }catch(e){showMsg("ورود انجام نشد: "+failText(e),"error","loginMsg");}
+ finally{setBusy(btn,false,"ورود");}
+}
+async function logout(){await db.auth.signOut();currentUser=null;profile=null;$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");}
 async function loadProfile(){
- const rows=await run(db.from('profiles').select('user_id,full_name,role,linked_student_id').eq('user_id',user.id).limit(1));
- if(!rows?.length)throw new Error('برای این حساب در جدول profiles پروفایل پیدا نشد. مدیر باید حساب را به یک پروفایل وصل کند.');
- profile=rows[0];
- if(!['admin','teacher','student','parent'].includes(profile.role))throw new Error('نقش این حساب در جدول profiles شناخته نشد.');
+ const {data,error}=await db.from("profiles").select("user_id,full_name,role,linked_student_id").eq("user_id",currentUser.id).single();
+ if(error)throw new Error("حساب وارد شد، اما پروفایل در جدول profiles پیدا نشد یا اجازه خواندن آن وجود ندارد: "+error.message);
+ profile=data;if(!["admin","teacher","student","parent"].includes(profile.role))throw new Error("نقش حساب کاربری معتبر نیست.");
 }
-async function loadBase(){
- const [c,cat]=await Promise.all([
-  run(db.from('classes').select('id,class_name').order('class_name')),
-  run(db.from('point_categories').select('id,category_name').order('id'))
- ]);
- classes=c||[];categories=cat||[];
- if(isAdmin()){
-  const p=await run(db.from('profiles').select('user_id,full_name,role').eq('role','teacher').order('full_name'));
-  teachers=p||[];
- }
+const isAdmin=()=>profile?.role==="admin";
+async function refreshAll(){
+ const jobs=[
+  db.from("classes").select("id,class_name").order("class_name"),
+  db.from("point_categories").select("id,category_name").order("id"),
+  db.from("students").select("id,student_code,full_name,father_name,class_id,active").order("full_name"),
+  db.from("point_entries").select("id,student_id,category_id,points,reason,teacher_id,created_at,voided_at,voided_by,void_reason").order("created_at",{ascending:false}).limit(1500)
+ ];
+ if(isAdmin())jobs.push(db.from("profiles").select("user_id,full_name,role").eq("role","teacher").order("full_name"),db.from("teacher_classes").select("id,teacher_id,class_id"));
+ const results=await Promise.all(jobs);
+ for(const r of results)if(r.error)throw r.error;
+ classes=results[0].data||[];categories=results[1].data||[];students=results[2].data||[];entries=results[3].data||[];
+ teachers=isAdmin()?(results[4]?.data||[]):[];teacherClasses=isAdmin()?(results[5]?.data||[]):[];
 }
-async function refresh(){
- await loadBase();
- const s=await run(db.from('students').select('id,student_code,full_name,father_name,class_id,active').order('full_name'));
- students=s||[];
- const e=await run(db.from('point_entries').select('id,student_id,category_id,points,reason,teacher_id,created_at,voided_at,void_reason').order('created_at',{ascending:false}).limit(500));
- entries=e||[];
-}
-function className(id){return classes.find(x=>x.id===id)?.class_name||'—'}
-function studentName(id){return students.find(x=>x.id===id)?.full_name||'شاگرد'}
-function catName(id){return categories.find(x=>String(x.id)===String(id))?.category_name||'—'}
-function pointsFor(id){return entries.filter(x=>x.student_id===id&&!x.voided_at).reduce((a,x)=>a+Number(x.points||0),0)}
+function className(id){return classes.find(x=>x.id===id)?.class_name||"—"}
+function studentName(id){const s=students.find(x=>x.id===id);return s?s.full_name+" ("+s.student_code+")":"شاگرد نامشخص"}
+function categoryName(id){return categories.find(x=>String(x.id)===String(id))?.category_name||"—"}
+function fmtDate(v){return v?new Date(v).toLocaleString("fa-AF"):"—"}
+function options(items,value,label){return items.map(x=>`<option value="${esc(value(x))}">${esc(label(x))}</option>`).join("")}
 function tabs(){
- const list=[['home','نمای کلی']];
- if(canTeach())list.push(['score','ثبت امتیاز'],['students','شاگردان']);
- if(isAdmin())list.push(['classes','مدیریت صنف‌ها'],['manageStudents','مدیریت شاگردان'],['teachers','ارتباط معلمان و صنف‌ها'],['records','سوابق و اصلاحات'],['reports','گزارش‌ها']);
- if(profile.role==='student'||profile.role==='parent')list.push(['my','امتیازات من']);
- $('tabs').innerHTML=list.map(([id,n])=>`<button class="${activeTab===id?'':'secondary'}" data-tab="${id}">${n}</button>`).join('');
- $('tabs').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
+ let list=[["home","نمای کلی"]];
+ if(profile.role==="admin"||profile.role==="teacher")list.push(["points","ثبت امتیاز"]);
+ list.push(["records","فهرست امتیازات"],["reports","گزارش‌ها"]);
+ if(isAdmin())list.push(["students","مدیریت شاگردان"],["classes","مدیریت صنف‌ها"],["teachers","تعیین صنف معلمان"]);
+ $("tabs").innerHTML=list.map(([id,t])=>`<button class="${activeTab===id?"active":""}" onclick="go('${id}')">${t}</button>`).join("");
 }
+function go(tab){activeTab=tab;render()}
 function render(){
- tabs();const c=$('content');
- if(activeTab==='home')home(c);
- else if(activeTab==='score')scorePage(c);
- else if(activeTab==='students')studentList(c,false);
- else if(activeTab==='classes')classPage(c);
- else if(activeTab==='manageStudents')studentList(c,true);
- else if(activeTab==='teachers')teacherPage(c);
- else if(activeTab==='records')recordsPage(c);
- else if(activeTab==='reports')reportsPage(c);
- else myPage(c);
+ $("welcome").textContent="خوش آمدید، "+(profile.full_name||"کاربر");
+ $("roleText").textContent="نقش: "+({admin:"مدیر",teacher:"معلم",student:"شاگرد",parent:"والد"}[profile.role]||profile.role);
+ tabs();const p=$("panel");
+ if(activeTab==="home")p.innerHTML=homeHTML();
+ if(activeTab==="points")p.innerHTML=pointsHTML();
+ if(activeTab==="records")p.innerHTML=recordsHTML();
+ if(activeTab==="reports")p.innerHTML=reportsHTML();
+ if(activeTab==="students")p.innerHTML=isAdmin()?studentsHTML():"دسترسی ندارید.";
+ if(activeTab==="classes")p.innerHTML=isAdmin()?classesHTML():"دسترسی ندارید.";
+ if(activeTab==="teachers")p.innerHTML=isAdmin()?teachersHTML():"دسترسی ندارید.";
 }
-function home(c){
- const live=entries.filter(x=>!x.voided_at);
- c.innerHTML=`<div class="grid">
- <div class="statbox"><div class="muted">تعداد صنف‌ها</div><div class="stat">${classes.length}</div></div>
- <div class="statbox"><div class="muted">شاگردان قابل مشاهده</div><div class="stat">${students.length}</div></div>
- <div class="statbox"><div class="muted">ثبت‌های فعال امتیاز</div><div class="stat">${live.length}</div></div>
- <div class="statbox"><div class="muted">مجموع امتیازات فعال</div><div class="stat">${live.reduce((a,x)=>a+Number(x.points||0),0)}</div></div>
- </div><div class="panel" style="margin-top:14px"><h2>خوش آمدید</h2><p>از منوی بالا بخش مورد نیاز را انتخاب کنید. دسترسی هر حساب مطابق نقش و مجوزهای دیتابیس محدود است.</p><p class="muted">برای امنیت، این برنامه کلید محرمانه یا service_role را استفاده نمی‌کند.</p></div>`;
+function visibleStudents(){return students.filter(s=>s.active!==false)}
+function homeHTML(){
+ const valid=entries.filter(e=>!e.voided_at),sum=valid.reduce((a,e)=>a+Number(e.points||0),0);
+ return `<h2>نمای کلی</h2><div class="stats"><div class="stat"><span>شاگردان قابل مشاهده</span><strong>${visibleStudents().length}</strong></div><div class="stat"><span>ثبت‌های امتیاز</span><strong>${valid.length}</strong></div><div class="stat"><span>مجموع امتیازها</span><strong>${sum}</strong></div><div class="stat"><span>صنف‌ها</span><strong>${classes.length}</strong></div></div><hr><p>از بخش «ثبت امتیاز» برای افزودن امتیاز استفاده کنید و از بخش «گزارش‌ها» خلاصه وضعیت را ببینید.</p><p class="small">نمایش اطلاعات بر اساس دسترسی تعیین‌شده در دیتابیس انجام می‌شود.</p>`;
 }
-function scorePage(c){
- c.innerHTML=`<div class="panel"><h2>ثبت امتیاز شاگرد</h2><div class="grid">
- <div><label>صنف</label><select id="scClass">${options(classes,x=>x.id,x=>x.class_name)}</select></div>
- <div><label>شاگرد</label><select id="scStudent"><option value="">ابتدا صنف را انتخاب کنید</option></select></div>
- <div><label>بخش امتیاز</label><select id="scCat">${options(categories,x=>x.id,x=>x.category_name)}</select></div>
- <div><label>امتیاز</label><input id="scPoints" type="number" min="1" max="100" value="1"></div>
- <div style="grid-column:1/-1"><label>دلیل ثبت امتیاز</label><input id="scReason" maxlength="250" placeholder="مثلاً همکاری و فعالیت درسی"></div>
- </div><div class="actions"><button id="saveScore" class="green">ثبت امتیاز</button></div><div id="scoreMsg" class="status hidden"></div></div>`;
- $('scClass').onchange=()=>{const list=students.filter(s=>s.class_id===$('scClass').value&&s.active);$('scStudent').innerHTML=options(list,x=>x.id,x=>`${x.full_name} (${x.student_code||''})`,'شاگرد را انتخاب کنید')};
- $('saveScore').onclick=async()=>{
-  const sid=$('scStudent').value,cat=$('scCat').value,pts=Number($('scPoints').value),reason=$('scReason').value.trim();
-  if(!sid||!cat||!Number.isInteger(pts)||pts<1||pts>100||!reason){msg($('scoreMsg'),'همه موارد را درست تکمیل کنید؛ امتیاز باید بین ۱ تا ۱۰۰ باشد.','error');return}
-  try{await run(db.from('point_entries').insert({student_id:sid,category_id:Number(cat),points:pts,reason,teacher_id:user.id}));await refresh();msg($('scoreMsg'),'امتیاز با موفقیت ثبت شد.','ok');$('scReason').value=''}
-  catch(e){msg($('scoreMsg'),'ثبت نشد: '+e.message,'error')}
- };
+function pointsHTML(){
+ return `<h2>ثبت امتیاز جدید</h2><div class="grid">
+ <div><label>شاگرد</label><select id="pStudent"><option value="">انتخاب شاگرد</option>${options(visibleStudents(),x=>x.id,x=>x.full_name+" — "+x.student_code+" — "+className(x.class_id))}</select></div>
+ <div><label>بخش امتیاز</label><select id="pCategory"><option value="">انتخاب بخش</option>${options(categories,x=>x.id,x=>x.category_name)}</select></div>
+ <div><label>امتیاز</label><input id="pPoints" type="number" step="1" min="-1000" max="1000" value="1"></div>
+ <div><label>دلیل ثبت</label><input id="pReason" maxlength="300" placeholder="مثلاً همکاری و نظم"></div>
+ </div><button class="green" onclick="addPoints()">ثبت امتیاز</button><p class="small">معلم فقط برای شاگردان صنف‌های تعیین‌شده می‌تواند امتیاز ثبت کند. برای مدیر نیز ثبت با شناسه حساب مدیر انجام می‌شود.</p>`;
 }
-function studentList(c,admin){
- const visible=admin?students:students.filter(s=>classes.some(cl=>cl.id===s.class_id));
- c.innerHTML=`<div class="panel"><h2>${admin?'مدیریت شاگردان':'فهرست شاگردان صنف‌های شما'}</h2>${admin?`<div class="grid"><div><label>کد شاگرد</label><input id="newCode"></div><div><label>نام شاگرد</label><input id="newName"></div><div><label>نام پدر</label><input id="newFather"></div><div><label>صنف</label><select id="newClass">${options(classes,x=>x.id,x=>x.class_name)}</select></div></div><button id="addStudent" class="green">افزودن شاگرد</button><div id="studentMsg" class="status hidden"></div><hr>`:''}
- <div class="tablewrap"><table><thead><tr><th>کد</th><th>نام شاگرد</th><th>نام پدر</th><th>صنف</th><th>مجموع امتیاز</th>${admin?'<th>وضعیت</th><th>عملیات</th>':''}</tr></thead><tbody>${visible.map(s=>`<tr><td>${esc(s.student_code)}</td><td>${esc(s.full_name)}</td><td>${esc(s.father_name)}</td><td>${esc(className(s.class_id))}</td><td>${pointsFor(s.id)}</td>${admin?`<td>${s.active?'فعال':'غیرفعال'}</td><td><button class="secondary" data-edit="${s.id}">ویرایش</button><button class="secondary" data-active="${s.id}" data-val="${s.active?'false':'true'}">${s.active?'غیرفعال‌سازی':'فعال‌سازی'}</button></td>`:''}</tr>`).join('')}</tbody></table></div></div>`;
- if(admin){
- $('addStudent').onclick=async()=>{try{const row={student_code:$('newCode').value.trim(),full_name:$('newName').value.trim(),father_name:$('newFather').value.trim(),class_id:$('newClass').value,active:true};if(!row.student_code||!row.full_name||!row.class_id)throw Error('کد، نام و صنف ضروری است.');await run(db.from('students').insert(row));await refresh();render()}catch(e){msg($('studentMsg'),e.message,'error')}};
- c.querySelectorAll('[data-active]').forEach(b=>b.onclick=async()=>{try{await run(db.from('students').update({active:b.dataset.val==='true'}).eq('id',b.dataset.active));await refresh();render()}catch(e){alert('خطا: '+e.message)}});
- c.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const s=students.find(x=>x.id===b.dataset.edit);const n=prompt('نام شاگرد:',s.full_name);if(n===null)return;const f=prompt('نام پدر:',s.father_name||'');if(f===null)return;const code=prompt('کد شاگرد:',s.student_code||'');if(code===null)return;(async()=>{try{await run(db.from('students').update({full_name:n.trim(),father_name:f.trim(),student_code:code.trim()}).eq('id',s.id));await refresh();render()}catch(e){alert(e.message)}})()});
- }
+async function addPoints(){
+ try{
+  const student_id=$("pStudent").value,category_id=$("pCategory").value,points=Number($("pPoints").value),reason=$("pReason").value.trim();
+  if(!student_id||!category_id||!Number.isInteger(points))throw new Error("شاگرد، بخش امتیاز و عدد صحیح امتیاز را مشخص کنید.");
+  if(Math.abs(points)>1000)throw new Error("امتیاز باید بین منفی ۱۰۰۰ و مثبت ۱۰۰۰ باشد.");
+  const {error}=await db.from("point_entries").insert({student_id,category_id:Number(category_id),points,reason:reason||null,teacher_id:currentUser.id});
+  if(error)throw error;showMsg("امتیاز با موفقیت ثبت شد.");await refreshAll();render();
+ }catch(e){showMsg("ثبت امتیاز انجام نشد: "+failText(e),"error")}
 }
-function classPage(c){
- c.innerHTML=`<div class="panel"><h2>مدیریت صنف‌ها</h2><div class="grid"><div><label>نام صنف</label><input id="classNameInput" placeholder="مثلاً صنف هفتم"></div></div><button id="addClass" class="green">افزودن صنف</button><div id="classMsg" class="status hidden"></div><hr><div class="tablewrap"><table><thead><tr><th>نام صنف</th><th>تعداد شاگرد</th><th>عملیات</th></tr></thead><tbody>${classes.map(x=>`<tr><td>${esc(x.class_name)}</td><td>${students.filter(s=>s.class_id===x.id).length}</td><td><button class="secondary" data-class="${x.id}">تغییر نام</button></td></tr>`).join('')}</tbody></table></div></div>`;
- $('addClass').onclick=async()=>{try{const name=$('classNameInput').value.trim();if(!name)throw Error('نام صنف را بنویسید.');await run(db.from('classes').insert({class_name:name}));await refresh();render()}catch(e){msg($('classMsg'),e.message,'error')}};
- c.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{const x=classes.find(y=>y.id===b.dataset.class);const name=prompt('نام جدید صنف:',x.class_name);if(name===null)return;(async()=>{try{await run(db.from('classes').update({class_name:name.trim()}).eq('id',x.id));await refresh();render()}catch(e){alert(e.message)}})()});
+function recordsHTML(){
+ return `<h2>فهرست امتیازات</h2><div class="grid"><div><label>جستجوی شاگرد</label><input id="recordSearch" placeholder="نام یا کد شاگرد" oninput="filterRecords()"></div><div><label>وضعیت</label><select id="recordStatus" onchange="filterRecords()"><option value="all">همه</option><option value="valid">فعال</option><option value="void">لغوشده</option></select></div></div><div id="recordsTable">${recordsTable(entries)}</div>`;
 }
-async function teacherPage(c){
- let links=[];try{links=await run(db.from('teacher_classes').select('id,teacher_id,class_id'))||[]}catch(e){c.innerHTML=`<div class="panel">خطا در دریافت ارتباط‌ها: ${esc(e.message)}</div>`;return}
- c.innerHTML=`<div class="panel"><h2>تعیین صنف برای معلمان</h2><div class="grid"><div><label>معلم</label><select id="tcTeacher">${options(teachers,x=>x.user_id,x=>x.full_name)}</select></div><div><label>صنف</label><select id="tcClass">${options(classes,x=>x.id,x=>x.class_name)}</select></div></div><button id="tcAdd" class="green">تعیین صنف</button><div id="tcMsg" class="status hidden"></div><hr><div class="tablewrap"><table><thead><tr><th>معلم</th><th>صنف</th><th>عملیات</th></tr></thead><tbody>${links.map(x=>`<tr><td>${esc(teachers.find(t=>t.user_id===x.teacher_id)?.full_name||'معلم')}</td><td>${esc(className(x.class_id))}</td><td><button class="danger" data-unlink="${x.id}">حذف ارتباط</button></td></tr>`).join('')}</tbody></table></div></div>`;
- $('tcAdd').onclick=async()=>{try{const teacher_id=$('tcTeacher').value,class_id=$('tcClass').value;if(!teacher_id||!class_id)throw Error('معلم و صنف را انتخاب کنید.');await run(db.from('teacher_classes').insert({teacher_id,class_id}));render()}catch(e){msg($('tcMsg'),e.message,'error')}};
- c.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=async()=>{if(!confirm('این ارتباط حذف شود؟'))return;try{await run(db.from('teacher_classes').delete().eq('id',b.dataset.unlink));render()}catch(e){alert(e.message)}});
+function recordsTable(list){
+ if(!list.length)return "<p>موردی برای نمایش نیست.</p>";
+ return `<div class="tablewrap"><table><thead><tr><th>شاگرد</th><th>صنف</th><th>بخش</th><th>امتیاز</th><th>دلیل</th><th>تاریخ</th><th>وضعیت</th>${isAdmin()?"<th>عملیات</th>":""}</tr></thead><tbody>${list.map(e=>{let s=students.find(x=>x.id===e.student_id);return `<tr><td>${esc(studentName(e.student_id))}</td><td>${esc(className(s?.class_id))}</td><td>${esc(categoryName(e.category_id))}</td><td>${e.points}</td><td>${esc(e.reason||"—")}</td><td>${esc(fmtDate(e.created_at))}</td><td>${e.voided_at?"لغوشده":"فعال"}</td>${isAdmin()?`<td>${e.voided_at?"—":`<button class="secondary" onclick="editEntry('${e.id}',${e.points})">اصلاح امتیاز</button><button class="danger" onclick="voidEntry('${e.id}')">لغو</button>`}</td>`:""}</tr>`}).join("")}</tbody></table></div>`;
 }
-function recordsPage(c){
- const rows=entries.filter(e=>!e.voided_at);
- c.innerHTML=`<div class="panel"><h2>سوابق امتیازات</h2><p class="muted">اصلاح یا لغو ثبت، توسط دیتابیس در تاریخچه تغییرات ثبت می‌شود.</p><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>شاگرد</th><th>بخش</th><th>امتیاز</th><th>دلیل</th><th>عملیات</th></tr></thead><tbody>${entries.map(e=>`<tr><td>${new Date(e.created_at).toLocaleString('fa-AF')}</td><td>${esc(studentName(e.student_id))}</td><td>${esc(catName(e.category_id))}</td><td>${e.voided_at?'لغوشده':e.points}</td><td>${esc(e.reason||e.void_reason)}</td><td>${!e.voided_at?`<button class="secondary" data-correct="${e.id}">اصلاح امتیاز</button><button class="danger" data-void="${e.id}">لغو</button>`:'—'}</td></tr>`).join('')}</tbody></table></div></div>`;
- c.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>{const e=entries.find(x=>x.id===b.dataset.correct);const val=prompt('امتیاز جدید (۱ تا ۱۰۰):',e.points);if(val===null)return;const pts=Number(val);const reason=prompt('دلیل اصلاح:',e.reason||'اصلاح امتیاز');if(reason===null)return;(async()=>{try{if(!Number.isInteger(pts)||pts<1||pts>100)throw Error('امتیاز نامعتبر است.');await run(db.from('point_entries').update({points:pts,reason,void_reason:reason}).eq('id',e.id));await refresh();render()}catch(err){alert('اصلاح نشد: '+err.message)}})()});
- c.querySelectorAll('[data-void]').forEach(b=>b.onclick=()=>{const reason=prompt('دلیل لغو امتیاز را بنویسید:');if(!reason)return;const e=entries.find(x=>x.id===b.dataset.void);(async()=>{try{await run(db.from('point_entries').update({voided_at:new Date().toISOString(),voided_by:user.id,void_reason:reason}).eq('id',e.id));await refresh();render()}catch(err){alert('لغو نشد: '+err.message)}})()});
+function filterRecords(){
+ const q=($("recordSearch")?.value||"").trim().toLowerCase(),status=$("recordStatus")?.value||"all";
+ let list=entries.filter(e=>{let s=students.find(x=>x.id===e.student_id),match=!q||((s?.full_name||"")+" "+(s?.student_code||"")).toLowerCase().includes(q);return match&&(status==="all"||(status==="valid"&&!e.voided_at)||(status==="void"&&!!e.voided_at))});
+ $("recordsTable").innerHTML=recordsTable(list);
 }
-function reportsPage(c){
- const rows=students.map(s=>({s,total:pointsFor(s.id)})).sort((a,b)=>b.total-a.total);
- c.innerHTML=`<div class="panel"><h2>گزارش امتیازات شاگردان</h2><button id="csvBtn" class="green">دریافت گزارش Excel (CSV)</button><button id="printBtn" class="secondary">چاپ گزارش</button><div class="tablewrap"><table id="reportTable"><thead><tr><th>رتبه</th><th>کد</th><th>نام شاگرد</th><th>صنف</th><th>مجموع امتیاز</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.s.student_code)}</td><td>${esc(r.s.full_name)}</td><td>${esc(className(r.s.class_id))}</td><td>${r.total}</td></tr>`).join('')}</tbody></table></div></div>`;
- $('printBtn').onclick=()=>window.print();
- $('csvBtn').onclick=()=>{const data=[['رتبه','کد شاگرد','نام شاگرد','صنف','مجموع امتیاز'],...rows.map((r,i)=>[i+1,r.s.student_code,r.s.full_name,className(r.s.class_id),r.total])];const csv='\ufeff'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='گزارش-امتیازات-فرهیختگان.csv';a.click();URL.revokeObjectURL(a.href)};
+async function editEntry(id,oldPoints){
+ const raw=prompt("امتیاز جدید را وارد کنید:",String(oldPoints));if(raw===null)return;const n=Number(raw);if(!Number.isInteger(n)||Math.abs(n)>1000){alert("امتیاز باید عدد صحیح بین منفی ۱۰۰۰ و مثبت ۱۰۰۰ باشد.");return}
+ const reason=prompt("دلیل اصلاح امتیاز را بنویسید:");if(reason===null||!reason.trim()){alert("برای اصلاح، دلیل لازم است.");return}
+ try{const {error}=await db.from("point_entries").update({points:n,void_reason:reason.trim()}).eq("id",id);if(error)throw error;await refreshAll();render();showMsg("امتیاز اصلاح شد و تاریخچه توسط دیتابیس ثبت گردید.");}catch(e){showMsg("اصلاح انجام نشد: "+failText(e),"error")}
 }
-function myPage(c){
- const sid=profile.linked_student_id;
- if(!sid){c.innerHTML='<div class="panel">این حساب هنوز به شاگردی وصل نشده است. مدیر باید مقدار linked_student_id را در پروفایل تنظیم کند.</div>';return}
- const s=students.find(x=>x.id===sid),my=entries.filter(x=>x.student_id===sid&&!x.voided_at);
- c.innerHTML=`<div class="panel"><h2>امتیازات شاگرد</h2><h3>${esc(s?.full_name||'شاگرد')}</h3><p>صنف: ${esc(className(s?.class_id))}</p><div class="stat">${pointsFor(sid)} امتیاز</div><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>بخش</th><th>امتیاز</th><th>دلیل</th></tr></thead><tbody>${my.map(e=>`<tr><td>${new Date(e.created_at).toLocaleDateString('fa-AF')}</td><td>${esc(catName(e.category_id))}</td><td>${e.points}</td><td>${esc(e.reason)}</td></tr>`).join('')}</tbody></table></div></div>`;
+async function voidEntry(id){
+ const reason=prompt("دلیل لغو این امتیاز را بنویسید:");if(reason===null||!reason.trim())return;
+ if(!confirm("این ثبت امتیاز لغو شود؟"))return;
+ try{const {error}=await db.from("point_entries").update({voided_at:new Date().toISOString(),voided_by:currentUser.id,void_reason:reason.trim()}).eq("id",id);if(error)throw error;await refreshAll();render();showMsg("ثبت امتیاز لغو شد.");}catch(e){showMsg("لغو انجام نشد: "+failText(e),"error")}
 }
-async function enter(){
- setBusy(true);showLogin('در حال بررسی حساب…','');
- try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;user=data.user;await loadProfile();await refresh();$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('welcome').textContent='خوش آمدید، '+(profile.full_name||'کاربر');$('roleText').textContent='نقش: '+({admin:'مدیر',teacher:'معلم',student:'شاگرد',parent:'والدین'}[profile.role]||profile.role);activeTab='home';render()}
- catch(e){showLogin('ورود انجام نشد: '+(e.message||'خطای نامشخص'),'error');await db.auth.signOut().catch(()=>{})}
- finally{setBusy(false)}
+function reportsHTML(){
+ const valid=entries.filter(e=>!e.voided_at),totals=visibleStudents().map(s=>({s,total:valid.filter(e=>e.student_id===s.id).reduce((a,e)=>a+Number(e.points||0),0)})).sort((a,b)=>b.total-a.total);
+ return `<h2>گزارش امتیازات شاگردان</h2><button class="green" onclick="downloadCSV()">دریافت گزارش CSV</button><div class="tablewrap"><table><thead><tr><th>رتبه</th><th>نام شاگرد</th><th>کد</th><th>صنف</th><th>مجموع امتیاز فعال</th></tr></thead><tbody>${totals.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.s.full_name)}</td><td>${esc(x.s.student_code)}</td><td>${esc(className(x.s.class_id))}</td><td>${x.total}</td></tr>`).join("")||"<tr><td colspan='5'>شاگردی موجود نیست.</td></tr>"}</tbody></table></div>`;
 }
-$('loginBtn').onclick=enter;
-$('password').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();user=null;profile=null;$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value=''};
-db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;try{await loadProfile();await refresh();$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('welcome').textContent='خوش آمدید، '+(profile.full_name||'کاربر');$('roleText').textContent='نقش: '+profile.role;render()}catch(e){showLogin(e.message,'error')}}});
+function downloadCSV(){
+ const rows=[["نام شاگرد","کد شاگرد","نام پدر","صنف","بخش","امتیاز","دلیل","تاریخ","وضعیت"]];
+ entries.forEach(e=>{const s=students.find(x=>x.id===e.student_id);rows.push([s?.full_name||"",s?.student_code||"",s?.father_name||"",className(s?.class_id),categoryName(e.category_id),e.points,e.reason||"",fmtDate(e.created_at),e.voided_at?"لغوشده":"فعال"])});
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="گزارش-امتیازات-فرهیختگان.csv";a.click();URL.revokeObjectURL(a.href);
+}
+function studentsHTML(){
+ return `<h2>مدیریت شاگردان</h2><div class="grid"><div><label>نام کامل</label><input id="sName"></div><div><label>نام پدر</label><input id="sFather"></div><div><label>کد شاگرد</label><input id="sCode"></div><div><label>صنف</label><select id="sClass"><option value="">انتخاب صنف</option>${options(classes,x=>x.id,x=>x.class_name)}</select></div></div><button class="green" onclick="addStudent()">افزودن شاگرد</button><hr><div class="tablewrap"><table><thead><tr><th>نام</th><th>کد</th><th>نام پدر</th><th>صنف</th><th>وضعیت</th></tr></thead><tbody>${students.map(s=>`<tr><td>${esc(s.full_name)}</td><td>${esc(s.student_code)}</td><td>${esc(s.father_name||"—")}</td><td>${esc(className(s.class_id))}</td><td>${s.active===false?"غیرفعال":"فعال"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function addStudent(){
+ try{const full_name=$("sName").value.trim(),student_code=$("sCode").value.trim(),father_name=$("sFather").value.trim(),class_id=$("sClass").value;if(!full_name||!student_code||!class_id)throw new Error("نام، کد شاگرد و صنف الزامی است.");const {error}=await db.from("students").insert({full_name,student_code,father_name:father_name||null,class_id,active:true});if(error)throw error;await refreshAll();render();showMsg("شاگرد افزوده شد.");}catch(e){showMsg("افزودن شاگرد انجام نشد: "+failText(e),"error")}
+}
+function classesHTML(){
+ return `<h2>مدیریت صنف‌ها</h2><div class="grid"><div><label>نام صنف جدید</label><input id="classNew" placeholder="مثلاً صنف هفتم"></div></div><button class="green" onclick="addClass()">افزودن صنف</button><ul>${classes.map(c=>`<li>${esc(c.class_name)}</li>`).join("")}</ul>`;
+}
+async function addClass(){try{const class_name=$("classNew").value.trim();if(!class_name)throw new Error("نام صنف را وارد کنید.");const {error}=await db.from("classes").insert({class_name});if(error)throw error;await refreshAll();render();showMsg("صنف افزوده شد.");}catch(e){showMsg("افزودن صنف انجام نشد: "+failText(e),"error")}}
+function teachersHTML(){
+ return `<h2>تعیین صنف برای معلمان</h2><div class="grid"><div><label>معلم</label><select id="tTeacher"><option value="">انتخاب معلم</option>${options(teachers,x=>x.user_id,x=>x.full_name)}</select></div><div><label>صنف</label><select id="tClass"><option value="">انتخاب صنف</option>${options(classes,x=>x.id,x=>x.class_name)}</select></div></div><button class="green" onclick="assignTeacher()">تعیین صنف</button><hr><div class="tablewrap"><table><thead><tr><th>معلم</th><th>صنف</th><th>عملیات</th></tr></thead><tbody>${teacherClasses.map(tc=>`<tr><td>${esc(teachers.find(t=>t.user_id===tc.teacher_id)?.full_name||tc.teacher_id)}</td><td>${esc(className(tc.class_id))}</td><td><button class="danger" onclick="removeAssignment('${tc.id}')">حذف تعیین صنف</button></td></tr>`).join("")}</tbody></table></div>`;
+}
+async function assignTeacher(){try{const teacher_id=$("tTeacher").value,class_id=$("tClass").value;if(!teacher_id||!class_id)throw new Error("معلم و صنف را انتخاب کنید.");const {error}=await db.from("teacher_classes").insert({teacher_id,class_id});if(error)throw error;await refreshAll();render();showMsg("صنف برای معلم تعیین شد.");}catch(e){showMsg("تعیین صنف انجام نشد: "+failText(e),"error")}}
+async function removeAssignment(id){if(!confirm("این تعیین صنف حذف شود؟"))return;try{const {error}=await db.from("teacher_classes").delete().eq("id",id);if(error)throw error;await refreshAll();render();showMsg("تعیین صنف حذف شد.");}catch(e){showMsg("حذف انجام نشد: "+failText(e),"error")}}
+(async function init(){
+ try{const {data}=await db.auth.getSession();if(data.session){currentUser=data.session.user;await loadProfile();$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll();render();}}
+ catch(e){showMsg("خطا در آماده‌سازی سامانه: "+failText(e),"error","loginMsg")}
 })();
 </script>
 </body>
-</html>                                                                                                                                                                  );<br>                                                                                                                                                                                                      return new;<br>                                                                                                                                                                                                      end;<br>                                                                                                                                                                                                      $function$<br> |
+</html>
